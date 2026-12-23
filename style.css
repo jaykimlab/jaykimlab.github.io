@@ -87,6 +87,7 @@ main{min-height:70vh}main.dark{background:#000}
 .year h2{font-size:clamp(28px,3vw,40px);position:sticky;top:68px;align-self:start;padding:20px 0;letter-spacing:-.03em}.year ol{padding-bottom:40px}
 .year li{padding:22px 0;border-top:1px solid var(--line)}.year li:first-child{border:0}
 .year li a,.year li>b{color:var(--ink);font-size:20px;font-weight:600;line-height:1.32;display:block}.year li a:hover{color:var(--link);text-decoration:none}
+.year li.hit{animation:hit 3s ease-out}@keyframes hit{0%,55%{background:#ebe7ff;box-shadow:-14px 0 #ebe7ff,14px 0 #ebe7ff}to{background:#ebe7ff00;box-shadow:-14px 0 #ebe7ff00,14px 0 #ebe7ff00}}
 .year li p{color:var(--soft);font-size:15px;margin-top:6px;text-wrap:pretty}.year strong{color:var(--ink);font-weight:600}.year em{font-style:normal;color:var(--link);font-weight:500}
 
 .record{padding-bottom:clamp(80px,10vw,140px)}

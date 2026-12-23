@@ -54,14 +54,23 @@ const count = el => {
 let filter = "all";
 const pubs = () => {
   const list = PUBLICATIONS.filter(p => filter === "all" || p.role === filter), years = [...new Set(list.map(p => p.year))];
-  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors).replace(/(Jaehoon Kim|Jae Hoon Kim)[*†]?/, "<strong>$&</strong>")}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Cover article", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
+  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li${p.n ? ` id="pub-${p.n}"` : ""}>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors).replace(/(Jaehoon Kim|Jae Hoon Kim)[*†]?/, "<strong>$&</strong>")}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Cover article", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
   document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
 };
 
+// 표지를 누르면 아래 목록의 해당 논문으로 이동하고 잠깐 강조함
+const find = n => {
+  if (filter !== "all") { filter = "all"; pubs(); }
+  const li = $(`pub-${n}`); if (!li) return;
+  li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  li.querySelector("a").focus({ preventScroll: true });
+  li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit");
+};
 // 표지: images/covers/ 에 있는 그림만 보임 (파일이 없으면 자리도 생기지 않음)
 const covers = () => PUBLICATIONS.filter(p => p.cover).forEach(p => {
   const a = document.createElement("a"), m = new Image();
-  a.href = `https://doi.org/${p.doi}`; a.target = "_blank"; a.rel = "noopener"; a.title = p.title; a.hidden = true;
+  a.href = `#pub-${p.n}`; a.title = p.title; a.hidden = true;
+  a.onclick = e => { e.preventDefault(); find(p.n); };
   m.alt = `${p.journal} ${p.year} cover: ${p.title}`;
   m.onload = () => { a.hidden = false; if ($("covers")) $("covers").hidden = false; };
   a.append(m); a.insertAdjacentHTML("beforeend", `<b>${esc(p.journal)}</b><span>${esc(p.year)}</span>`);
