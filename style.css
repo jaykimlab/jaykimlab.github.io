@@ -60,7 +60,7 @@ main{min-height:70vh}main.dark{background:#000}
 .study h2,.next h2{padding-inline:20px}.study img{margin:auto;width:min(1080px,100%)}
 .study.fluor,.next{background:#000;color:#fff}.study.fluor p,.next p{color:#a1a1a6}.study.fluor b,.next b{color:#fff;font-weight:600}
 .study.fluor{padding-bottom:40px}.study.fluor img{width:max(100%,700px);max-width:none;margin-left:50%;transform:translateX(-50%)}
-.study.particle,.study.maze{background:var(--pale)}.study.particle img{width:min(820px,100%)}
+.study.carrier,.study.maze{background:var(--pale)}
 .next{text-align:center;padding:clamp(100px,14vw,200px) 0}
 
 /* 소개 */
